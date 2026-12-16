@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23282828'/%3E%3Cpath d='M6 16 16 7l10 9' fill='none' stroke='%237daea3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9.5 14.5V25h13v-10.5' fill='none' stroke='%23d4be98' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Nemours · Home</title>
+<style>
+  :root {
+    /* Omarchy theme: gruvbox (dark) */
+    --bg: #282828;
+    --bg-dark: #1e1e1e;
+    --bg-darker: #161616;
+    --bg-lighter: #3c3836;
+    --border: #3c3836;
+    --border-soft: #32302f;
+    --fg: #d4be98;
+    --fg-2: #bdae93;
+    --fg-3: #928374;
+    --fg-4: #7c6f64;
+    --muted: #665c54;
+    --accent: #7daea3;
+    --accent-soft: rgba(125, 174, 163, .12);
+    --red: #ea6962;
+    --yellow: #d8a657;
+    --orange: #e1875c;
+    --green: #a9b665;
+    --cyan: #89b482;
+    --blue: #7daea3;
+    --magenta: #d3869b;
+    --radius: 16px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, .22);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "JetBrainsMono Nerd Font", "Fira Code", "SFMono-Regular", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 480px at 50% -220px, rgba(125, 174, 163, .11), transparent 65%),
+      var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+  }
+
+  /* ---------- Header ---------- */
+  .top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.65rem;
+    letter-spacing: -.025em;
+    line-height: 1.1;
+  }
+  .brand p {
+    margin: 5px 0 0;
+    color: var(--fg-3);
+    font-size: .9rem;
+  }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .clock {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.02rem;
+    color: var(--fg-2);
+    padding: 7px 12px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-dark);
+    color: var(--fg-2);
+    cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .icon-btn:hover { color: var(--fg); border-color: var(--muted); background: var(--bg-lighter); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn.spinning svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- Cards ---------- */
+  .card {
+    min-width: 0;
+    padding: 18px 20px;
+    background: linear-gradient(180deg, rgba(60, 56, 54, .28), rgba(30, 30, 30, 0) 70%), var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .label {
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .stamp {
+    font-size: .72rem;
+    color: var(--fg-4);
+    white-space: nowrap;
+  }
+  .card-empty {
+    color: var(--fg-3);
+    font-size: .9rem;
+    padding: 10px 0 6px;
+  }
+  .big {
+    font-size: 2.05rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .big .unit {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--fg-3);
+    margin-right: 3px;
+    letter-spacing: 0;
+  }
+  .sub {
+    color: var(--fg-3);
+    font-size: .85rem;
+    margin-top: 7px;
+  }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border);
+    color: var(--fg-4);
+    font-size: .74rem;
+  }
+
+  /* ---------- Overview grid ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: 1.28fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .stats .card { display: flex; flex-direction: column; }
+  .stats .card > .sub:last-of-type { margin-bottom: 16px; }
+  .stats .card-foot { margin-top: auto; }
+
+  /* Weather */
+  .weather-main {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .weather-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--bg-lighter);
+    border: 1px solid var(--border);
+  }
+  .weather-icon svg { width: 32px; height: 32px; }
+  .weather-temp {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .weather-temp span {
+    margin-left: 2px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--fg-3);
+    letter-spacing: 0;
+  }
+  .weather-desc { min-width: 0; }
+  .weather-desc .condition { font-weight: 600; font-size: 1rem; }
+  .weather-desc .sub { margin-top: 1px; }
+  .weather-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border);
+    font-size: .8rem;
+    color: var(--fg-2);
+  }
+  .forecast {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .forecast-day {
+    padding: 7px 6px 8px;
+    text-align: center;
+    background: var(--bg-darker);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    font-size: .78rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .fd-name {
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--fg-4);
+  }
+  .forecast-day .wi { display: inline-grid; margin: 3px 0 2px; }
+  .forecast-day svg { width: 19px; height: 19px; }
+  .fd-temps b { color: var(--fg); font-weight: 600; }
+  .fd-temps span { color: var(--fg-3); }
+
+  /* Weather icon colors */
+  .wi { display: inline-grid; }
+  .wi-sun { color: var(--yellow); }
+  .wi-moon { color: var(--fg-2); }
+  .wi-partly { color: var(--yellow); }
+  .wi-cloud { color: var(--fg-2); }
+  .wi-fog { color: var(--fg-3); }
+  .wi-drizzle, .wi-rain { color: var(--blue); }
+  .wi-snow { color: var(--fg); }
+  .wi-storm { color: var(--yellow); }
+
+  /* Bitcoin */
+  .delta-row { min-height: 25px; margin-top: 12px; }
+  .delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .delta span { font-weight: 500; opacity: .8; }
+  .delta.up { color: var(--green); background: rgba(169, 182, 101, .13); }
+  .delta.down { color: var(--red); background: rgba(234, 105, 98, .13); }
+
+  /* ---------- Departures ---------- */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0 0 13px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: -.015em;
+  }
+  .transit-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .78rem;
+    color: var(--fg-3);
+  }
+  .pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex: none;
+  }
+  .pulse.on { background: var(--green); box-shadow: 0 0 0 3px rgba(169, 182, 101, .18); }
+  .pulse.err { background: var(--red); box-shadow: 0 0 0 3px rgba(234, 105, 98, .18); }
+
+  .notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(125, 174, 163, .35);
+    background: var(--accent-soft);
+    color: var(--fg-2);
+    font-size: .85rem;
+  }
+  .notice.error {
+    border-color: rgba(234, 105, 98, .35);
+    background: rgba(234, 105, 98, .1);
+  }
+  .notice.warn {
+    border-color: rgba(216, 166, 87, .35);
+    background: rgba(216, 166, 87, .1);
+  }
+  .notice-actions { display: inline-flex; align-items: center; gap: 14px; flex: none; }
+  .link { font-weight: 600; text-decoration: none; }
+  .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link-btn:hover { color: var(--fg); }
+
+  .stops {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .stop {
+    padding: 0;
+    overflow: hidden;
+  }
+  .stop-head {
+    padding: 16px 18px 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .stop-head h3 {
+    margin: 0 0 10px;
+    font-size: 1.04rem;
+    letter-spacing: -.01em;
+  }
+  .stop-lines {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .mode-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--bg-lighter);
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .mode-badge svg { width: 17px; height: 17px; }
+  .line-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 7px;
+    border-radius: 8px;
+    background: var(--line);
+    color: var(--line-text);
+    font-weight: 800;
+    font-size: .9rem;
+    line-height: 1;
+    letter-spacing: .01em;
+    flex: none;
+  }
+  .line-badge.lg {
+    min-width: 46px;
+    height: 44px;
+    padding: 0 9px;
+    border-radius: 10px;
+    font-size: 1.12rem;
+  }
+  .dep-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    min-height: 72px;
+  }
+  .dep-row + .dep-row { border-top: 1px solid var(--border-soft); }
+  .dep-dest {
+    flex: 1;
+    min-width: 0;
+    font-size: .9rem;
+    color: var(--fg-2);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .dep-times {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .dep-next {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .dep-next.soon { color: var(--green); }
+  .dep-delay { color: var(--yellow); font-size: .8rem; font-weight: 600; }
+  .dep-alt { font-size: .78rem; color: var(--fg-3); white-space: nowrap; }
+  .dep-empty { font-size: .85rem; color: var(--fg-4); white-space: nowrap; }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--fg-4);
+    font-size: .74rem;
+  }
+  footer a { color: var(--fg-4); text-decoration: none; }
+  footer a:hover { color: var(--fg-2); }
+
+  /* ---------- Settings dialog ---------- */
+  dialog {
+    width: min(460px, calc(100vw - 32px));
+    padding: 0;
+    color: var(--fg);
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, .62); backdrop-filter: blur(2px); }
+  .dialog-body { padding: 20px 22px 22px; }
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .dialog-head h2 { margin: 0; font-size: 1.1rem; }
+  .field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .text-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-darker);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: .9rem;
+  }
+  .text-input::placeholder { color: var(--fg-4); font-family: var(--font); }
+  .text-input:focus { border-color: var(--accent); outline: none; }
+  .hint {
+    margin: 11px 0 0;
+    font-size: .82rem;
+    color: var(--fg-3);
+  }
+  .hint.small { margin-top: 14px; font-size: .74rem; color: var(--fg-4); }
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .btn {
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-lighter);
+    color: var(--fg);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { border-color: var(--muted); background: #45413e; }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1b2422;
+  }
+  .btn.primary:hover { background: #90bdb2; border-color: #90bdb2; }
+  .btn.ghost { margin-right: auto; background: transparent; color: var(--fg-3); }
+  .btn.ghost:hover { color: var(--red); border-color: rgba(234, 105, 98, .5); background: rgba(234, 105, 98, .08); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .weather { grid-column: 1 / -1; }
+    .stops { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .page { padding: 20px 14px 34px; }
+    .top { align-items: center; }
+    .brand h1 { font-size: 1.4rem; }
+    .clock { padding: 6px 9px; font-size: .92rem; }
+    .stats { grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+    .card { padding: 16px; }
+    .stop-head { padding: 15px 16px 12px; }
+    .dep-row { padding: 13px 16px; }
+    .weather-temp { font-size: 2.25rem; }
+    .big { font-size: 1.85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <h1>Hello Roberto!</h1>
+      <p id="dateline">—</p>
+    </div>
+    <div class="top-right">
+      <div class="clock" id="clock" aria-label="Current time">--:--</div>
+      <button type="button" class="icon-btn" id="refreshBtn" title="Refresh all" aria-label="Refresh all data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 21v-5h5"/>
+          <path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M21 3v5h-5"/>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Overview">
+      <article class="card weather" id="weatherCard" aria-live="polite"></article>
+      <article class="card" id="btcCard" aria-live="polite"></article>
+      <article class="card" id="fxCard" aria-live="polite"></article>
+    </section>
+
+    <section aria-labelledby="departuresTitle">
+      <div class="section-head">
+        <h2 id="departuresTitle">Next departures</h2>
+        <div class="transit-status" id="transitStatus" aria-live="polite"></div>
+      </div>
+      <div id="transitNotice"></div>
+      <div class="stops" id="stops"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Sources: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> · <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter (ECB)</a> · <a href="https://prim.iledefrance-mobilites.fr/" target="_blank" rel="noopener">PRIM Île-de-France Mobilités</a></span>
+    <span>Theme: Omarchy · gruvbox</span>
+  </footer>
+</div>
+
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <form class="dialog-body" id="settingsForm" novalidate>
+    <div class="dialog-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button type="button" class="icon-btn" id="settingsClose" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <label class="field-label" for="primKey">PRIM API key</label>
+    <input class="text-input" id="primKey" name="primKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your PRIM API key">
+    <p class="hint">
+      Live bus &amp; train times come from Île-de-France Mobilités’ PRIM API.
+      Create a free account at <a href="https://prim.iledefrance-mobilites.fr/" target="_blank" rel="noopener">prim.iledefrance-mobilites.fr</a>,
+      log in, then in your personal menu open “Mes jetons d’authentification” → API tab → “Générer mon jeton”, and paste it here.
+      The full token is shown only once — copy it immediately, before any page refresh.
+      If a refresh hides it, generate a new token (the old one stops working) and copy that one straight away.
+      The key is stored only in this browser.
+    </p>
+    <p class="hint small">
+      If PRIM keeps reloading or loops back to login: allow cookies for prim.iledefrance-mobilites.fr and connect.iledefrance-mobilites.fr,
+      turn off ad/tracking blockers for those sites (or try another browser), and go straight to
+      <a href="https://prim.iledefrance-mobilites.fr/fr/apis/idfm-ivtr-requete_unitaire" target="_blank" rel="noopener">Prochains passages – requête unitaire</a>
+      instead of fighting the homepage.
+    </p>
+    <p class="hint small">
+      Quota: 4 stop requests every 10 minutes while the page is open (about 580 per day, within the free 1,000/day limit).
+      Manual refresh uses 4 more requests.
+    </p>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" id="clearKeyBtn">Remove key</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------------------------------------------------------------------------
+  // Config
+  // ---------------------------------------------------------------------------
+  const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=48.2649&longitude=2.6933'
+    + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day'
+    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+    + '&timezone=Europe%2FParis&forecast_days=3';
+  const BTC_URL = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur,usd&include_24hr_change=true';
+  const FX_URL = 'https://api.frankfurter.dev/v1/latest?base=EUR&to=BRL';
+  const PRIM_URL = 'https://prim.iledefrance-mobilites.fr/marketplace/stop-monitoring?MonitoringRef=';
+
+  const TTL = {
+    weather: 10 * 60e3,
+    btc: 3 * 60e3,
+    fx: 60 * 60e3,
+    transit: 10 * 60e3,
+  };
+
+  // IDFM stop-area ids (ZdA) and line ids (PRIM LineRef codes).
+  // R    = C01731 (Transilien R, pink)
+  // 3504 = C00834 (Bus 3504, orange)
+  const R_LINE = { label: 'R', lineRef: 'C01731', mode: 'train', color: '#FF82B4', text: '#1e1e1e' };
+  const BUS_LINE = { label: '3504', lineRef: 'C00834', mode: 'bus', color: '#FF5A00', text: '#1e1e1e' };
+
+  const STATIONS = [
+    {
+      name: 'Fontainebleau - Avon',
+      routes: [
+        {
+          ...R_LINE,
+          ref: '47911', // Fontainebleau - Avon (rail)
+          to: 'Nemours - Saint-Pierre',
+          match: (d) => /nemours|montargis/i.test(d),
+        },
+      ],
+    },
+    {
+      name: 'Nemours - Saint-Pierre',
+      routes: [
+        {
+          ...R_LINE,
+          ref: '43245', // Nemours - Saint-Pierre (rail)
+          to: 'Fontainebleau - Avon',
+          match: (d) => /paris|melun|lyon|fontainebleau|montereau/i.test(d),
+        },
+        {
+          ...BUS_LINE,
+          ref: '473242', // Nemours - Saint-Pierre / Gare Carnot SNCF (bus)
+          to: "Carrefour de l'Europe",
+          match: (d) => /carrefour|scolaire/i.test(d),
+        },
+      ],
+    },
+    {
+      name: 'Claude Monet',
+      routes: [
+        {
+          ...BUS_LINE,
+          ref: '480381', // Claude Monet, Nemours (bus)
+          to: 'Gare de Nemours',
+          match: (d) => /gare/i.test(d),
+        },
+      ],
+    },
+  ];
+
+  const REFS = [...new Set(STATIONS.flatMap((s) => s.routes.map((r) => r.ref)))];
+
+  // ---------------------------------------------------------------------------
+  // Small helpers
+  // ---------------------------------------------------------------------------
+  const $ = (sel) => document.querySelector(sel);
+
+  const store = {
+    get(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw == null ? fallback : JSON.parse(raw);
+      } catch { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or disabled */ }
+    },
+    remove(key) {
+      try { localStorage.removeItem(key); } catch { /* ignore */ }
+    },
+  };
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+  const fmtClock = (ts) => new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const eurFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const usdFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  const state = {
+    weather: { data: null, ts: 0, error: null },
+    btc: { data: null, ts: 0, error: null },
+    fx: { data: null, ts: 0, error: null },
+    transit: { visits: null, ts: 0, error: null, errorCode: null, loading: false },
+  };
+
+  // ---------------------------------------------------------------------------
+  // Icons
+  // ---------------------------------------------------------------------------
+  const SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+
+  const TRAIN_SVG = SVG_OPEN
+    + '<rect x="5" y="3" width="14" height="14" rx="3"/>'
+    + '<path d="M5 11h14M9 17l-2 4M15 17l2 4"/><path d="M9 7h6"/>'
+    + '<circle cx="9" cy="14" r=".8" fill="currentColor" stroke="none"/>'
+    + '<circle cx="15" cy="14" r=".8" fill="currentColor" stroke="none"/></svg>';
+
+  const BUS_SVG = SVG_OPEN
+    + '<rect x="4" y="4" width="16" height="14" rx="2.5"/><path d="M4 11h16M7 18v2M17 18v2"/>'
+    + '<circle cx="8" cy="15" r=".8" fill="currentColor" stroke="none"/>'
+    + '<circle cx="16" cy="15" r=".8" fill="currentColor" stroke="none"/></svg>';
+
+  function iconSvg(kind) {
+    const paths = {
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+      moon: '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>',
+      partly: '<path d="M8 3.5V2M4.6 4.6 3.5 3.5M3 8.5H1.5M12 4.6l1.1-1.1"/><circle cx="7.5" cy="8.5" r="3"/><path d="M9.5 19.5h7.5a3.5 3.5 0 0 0 .5-6.96A5.5 5.5 0 0 0 7.3 13a3.25 3.25 0 0 0 2.2 6.5z"/>',
+      cloud: '<path d="M7 18.5h10a3.75 3.75 0 0 0 .6-7.44A5.75 5.75 0 0 0 6.6 11.5 3.5 3.5 0 0 0 7 18.5z"/>',
+      fog: '<path d="M5 9.5h14M7 13.5h10M4 17.5h16M8 21h8"/>',
+      drizzle: '<path d="M7 15.5h10a3.25 3.25 0 0 0 .5-6.45A5.25 5.25 0 0 0 6.8 10.2 3 3 0 0 0 7 15.5z"/><path d="M8 19v1.5M12 19v1.5M16 19v1.5"/>',
+      rain: '<path d="M7 14.5h10a3.25 3.25 0 0 0 .5-6.45A5.25 5.25 0 0 0 6.8 9.2 3 3 0 0 0 7 14.5z"/><path d="M8.5 17.5l-1 3M13 17.5l-1 3M17.5 17.5l-1 3"/>',
+      snow: '<path d="M7 14.5h10a3.25 3.25 0 0 0 .5-6.45A5.25 5.25 0 0 0 6.8 9.2 3 3 0 0 0 7 14.5z"/><circle cx="8" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="21" r=".9" fill="currentColor" stroke="none"/><circle cx="16" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none"/>',
+      storm: '<path d="M7 14.5h10a3.25 3.25 0 0 0 .5-6.45A5.25 5.25 0 0 0 6.8 9.2 3 3 0 0 0 7 14.5z"/><path d="M13 16l-2 3h3l-2 3"/>',
+    };
+    return SVG_OPEN + (paths[kind] || paths.cloud) + '</svg>';
+  }
+
+  function weatherInfo(code, isDay = 1) {
+    const map = {
+      0: ['Clear sky', isDay ? 'sun' : 'moon'],
+      1: ['Mainly clear', isDay ? 'sun' : 'moon'],
+      2: ['Partly cloudy', isDay ? 'partly' : 'cloud'],
+      3: ['Overcast', 'cloud'],
+      45: ['Fog', 'fog'],
+      48: ['Rime fog', 'fog'],
+      51: ['Light drizzle', 'drizzle'],
+      53: ['Drizzle', 'drizzle'],
+      55: ['Dense drizzle', 'drizzle'],
+      56: ['Freezing drizzle', 'drizzle'],
+      57: ['Freezing drizzle', 'drizzle'],
+      61: ['Light rain', 'rain'],
+      63: ['Rain', 'rain'],
+      65: ['Heavy rain', 'rain'],
+      66: ['Freezing rain', 'rain'],
+      67: ['Freezing rain', 'rain'],
+      71: ['Light snow', 'snow'],
+      73: ['Snow', 'snow'],
+      75: ['Heavy snow', 'snow'],
+      77: ['Snow grains', 'snow'],
+      80: ['Light showers', 'rain'],
+      81: ['Showers', 'rain'],
+      82: ['Heavy showers', 'rain'],
+      85: ['Snow showers', 'snow'],
+      86: ['Snow showers', 'snow'],
+      95: ['Thunderstorm', 'storm'],
+      96: ['Thunderstorm, hail', 'storm'],
+      99: ['Thunderstorm, hail', 'storm'],
+    };
+    const entry = map[code] || ['Unknown', 'cloud'];
+    return { label: entry[0], icon: entry[1] };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Render: clock + overview cards
+  // ---------------------------------------------------------------------------
+  function renderClock() {
+    const now = new Date();
+    $('#clock').textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    $('#dateline').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+
+  function stampText(s) {
+    if (s.error && !s.data) return 'Unavailable';
+    if (s.error && s.data) return `Offline · ${fmtClock(s.ts)}`;
+    if (!s.ts) return 'Loading…';
+    return `Updated ${fmtClock(s.ts)}`;
+  }
+
+  function renderWeather() {
+    const s = state.weather;
+    const head = `<div class="card-head"><span class="label">Weather · Nemours</span><span class="stamp">${esc(stampText(s))}</span></div>`;
+    const card = $('#weatherCard');
+    if (!s.data) {
+      card.innerHTML = head + `<div class="card-empty">${s.error ? 'Weather is unavailable right now.' : 'Loading weather…'}</div>`;
+      return;
+    }
+    const c = s.data.current;
+    const d = s.data.daily;
+    const info = weatherInfo(c.weather_code, c.is_day);
+    const forecast = [0, 1, 2].map((i) => {
+      if (!d || !d.time || !d.time[i]) return '';
+      const dt = new Date(d.time[i] + 'T12:00:00');
+      const day = i === 0 ? 'Today' : dt.toLocaleDateString('en-GB', { weekday: 'short' });
+      const wi = weatherInfo(d.weather_code[i], 1);
+      return `<div class="forecast-day">
+        <div class="fd-name">${esc(day)}</div>
+        <span class="wi-${wi.icon}" title="${esc(wi.label)}">${iconSvg(wi.icon)}</span>
+        <div class="fd-temps"><b>${Math.round(d.temperature_2m_max[i])}°</b> <span>${Math.round(d.temperature_2m_min[i])}°</span></div>
+      </div>`;
+    }).join('');
+
+    card.innerHTML = head + `
+      <div class="weather-main">
+        <div class="weather-icon wi-${info.icon}">${iconSvg(info.icon)}</div>
+        <div class="weather-temp">${Math.round(c.temperature_2m)}<span>°C</span></div>
+        <div class="weather-desc">
+          <div class="condition">${esc(info.label)}</div>
+          <div class="sub">Feels like ${Math.round(c.apparent_temperature)}°C</div>
+        </div>
+      </div>
+      <div class="weather-meta">
+        <span>High ${Math.round(d.temperature_2m_max[0])}°</span>
+        <span>Low ${Math.round(d.temperature_2m_min[0])}°</span>
+        <span>Rain ${d.precipitation_probability_max?.[0] ?? 0}%</span>
+        <span>Wind ${Math.round(c.wind_speed_10m)} km/h</span>
+      </div>
+      <div class="forecast">${forecast}</div>`;
+  }
+
+  function renderBtc() {
+    const s = state.btc;
+    const head = `<div class="card-head"><span class="label">Bitcoin</span><span class="stamp">${esc(stampText(s))}</span></div>`;
+    const card = $('#btcCard');
+    const b = s.data && s.data.bitcoin;
+    if (!b) {
+      card.innerHTML = head + `<div class="card-empty">${s.error ? 'Price is unavailable right now.' : 'Loading price…'}</div>`;
+      return;
+    }
+    const chg = b.usd_24h_change ?? b.eur_24h_change;
+    const up = (chg ?? 0) >= 0;
+    const delta = Number.isFinite(chg)
+      ? `<span class="delta ${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${Math.abs(chg).toFixed(2)}% <span>24h</span></span>`
+      : '';
+    card.innerHTML = head + `
+      <div class="big">${esc(usdFmt.format(b.usd))}</div>
+      <div class="delta-row">${delta}</div>
+      <div class="sub">≈ ${esc(eurFmt.format(b.eur))} EUR</div>
+      <div class="card-foot"><span>CoinGecko</span><span>BTC</span></div>`;
+  }
+
+  function renderFx() {
+    const s = state.fx;
+    const head = `<div class="card-head"><span class="label">EUR → BRL</span><span class="stamp">${esc(stampText(s))}</span></div>`;
+    const card = $('#fxCard');
+    const rate = s.data && s.data.rates && s.data.rates.BRL;
+    if (!rate) {
+      card.innerHTML = head + `<div class="card-empty">${s.error ? 'Rate is unavailable right now.' : 'Loading rate…'}</div>`;
+      return;
+    }
+    const inv = 1 / rate;
+    const date = s.data.date
+      ? new Date(s.data.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+      : '';
+    card.innerHTML = head + `
+      <div class="big"><span class="unit">R$</span>${rate.toFixed(4)}</div>
+      <div class="sub">1 EUR = ${rate.toFixed(4)} BRL</div>
+      <div class="sub">1 BRL = €${inv.toFixed(4)}</div>
+      <div class="card-foot"><span>ECB reference rate</span><span>${esc(date)}</span></div>`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Transit
+  // ---------------------------------------------------------------------------
+  function getKey() {
+    return String(store.get('hp.primKey', '') || '').trim();
+  }
+
+  function siriValue(x) {
+    if (Array.isArray(x)) x = x[0];
+    if (x && typeof x === 'object') return x.value;
+    return typeof x === 'string' ? x : undefined;
+  }
+
+  function parseVisits(json) {
+    const delivery = json && json.Siri && json.Siri.ServiceDelivery && json.Siri.ServiceDelivery.StopMonitoringDelivery
+      ? json.Siri.ServiceDelivery.StopMonitoringDelivery[0]
+      : null;
+    if (!delivery) return [];
+    const visits = Array.isArray(delivery.MonitoredStopVisit) ? delivery.MonitoredStopVisit : [];
+    const out = [];
+    for (const v of visits) {
+      const mvj = v && v.MonitoredVehicleJourney;
+      if (!mvj) continue;
+      const call = mvj.MonitoredCall || {};
+      const lineRefRaw = String(siriValue(mvj.LineRef) || '');
+      const lineRef = lineRefRaw.split('::').pop().replace(/:+$/, '').toUpperCase();
+      const dest = String(
+        siriValue(mvj.DestinationName) || siriValue(call.DestinationDisplay) || siriValue(mvj.DirectionName) || ''
+      ).trim();
+      const tIso = call.ExpectedDepartureTime || call.AimedDepartureTime || call.ExpectedArrivalTime || call.AimedArrivalTime;
+      const t = Date.parse(tIso);
+      if (!Number.isFinite(t)) continue;
+      const aimed = Date.parse(call.AimedDepartureTime || call.AimedArrivalTime || '');
+      let delay = 0;
+      if (call.ExpectedDepartureTime && Number.isFinite(aimed)) delay = Math.round((t - aimed) / 60000);
+      const cancelled = call.DepartureStatus === 'cancelled' || call.ArrivalStatus === 'cancelled';
+      out.push({ lineRef, dest, t, delay, cancelled });
+    }
+    return out;
+  }
+
+  async function fetchStop(ref, key) {
+    const url = PRIM_URL + encodeURIComponent('STIF:StopArea:SP:' + ref + ':');
+    let res;
+    try {
+      res = await fetch(url, { headers: { apikey: key, Accept: 'application/json' }, cache: 'no-store' });
+    } catch {
+      throw new Error('Network error');
+    }
+    if (res.status === 401 || res.status === 403) {
+      const err = new Error('Invalid PRIM API key');
+      err.code = 'AUTH';
+      throw err;
+    }
+    if (!res.ok) throw new Error('PRIM HTTP ' + res.status);
+    let json;
+    try { json = await res.json(); } catch { throw new Error('Bad PRIM response'); }
+    return parseVisits(json);
+  }
+
+  function lineBadge(r, large) {
+    return `<span class="line-badge${large ? ' lg' : ''}" style="--line:${r.color};--line-text:${r.text}">${esc(r.label)}</span>`;
+  }
+
+  function waitText(t, now) {
+    const mins = Math.max(0, Math.round((t - now) / 60000));
+    if (mins === 0) return 'Due';
+    if (mins < 60) return `${mins} min`;
+    return fmtClock(t);
+  }
+
+  function upcomingFor(route, now) {
+    const visits = (state.transit.visits && state.transit.visits[route.ref]) || [];
+    return visits
+      .filter((v) => v.lineRef === route.lineRef && !v.cancelled && v.dest && route.match(v.dest) && v.t > now - 60e3)
+      .sort((a, b) => a.t - b.t);
+  }
+
+  function renderTimes(route, now, key) {
+    if (!key) return '<span class="dep-empty" aria-label="No live data">—</span>';
+    if (!state.transit.ts) {
+      return state.transit.error
+        ? '<span class="dep-empty" aria-label="No live data">—</span>'
+        : '<span class="dep-empty">…</span>';
+    }
+    const list = upcomingFor(route, now);
+    if (!list.length) return '<span class="dep-empty">No departures</span>';
+    const a = list[0];
+    const b = list[1];
+    const soon = (a.t - now) <= 5 * 60e3;
+    const delay = a.delay >= 1 ? ` <span class="dep-delay" title="Delayed by ${a.delay} min">+${a.delay}</span>` : '';
+    let html = `<span class="dep-next${soon ? ' soon' : ''}">${esc(waitText(a.t, now))}${delay}</span>`;
+    if (b) html += `<span class="dep-alt">${esc(waitText(b.t, now))}</span>`;
+    return html;
+  }
+
+  function renderTransit() {
+    const key = getKey();
+    const st = state.transit;
+    const statusEl = $('#transitStatus');
+    const noticeEl = $('#transitNotice');
+
+    let statusClass = 'off';
+    let statusText = 'Not live';
+    if (!key) {
+      statusClass = 'off';
+      statusText = 'Add PRIM key for live times';
+    } else if (st.loading) {
+      statusClass = st.ts ? 'on' : 'off';
+      statusText = 'Updating…';
+    } else if (st.error && !st.ts) {
+      statusClass = 'err';
+      statusText = 'Live times unavailable';
+    } else if (st.error) {
+      statusClass = 'err';
+      statusText = `Live error · last update ${fmtClock(st.ts)}`;
+    } else if (st.ts) {
+      statusClass = 'on';
+      statusText = `Live · updated ${fmtClock(st.ts)}`;
+    } else {
+      statusClass = 'off';
+      statusText = 'Loading departures…';
+    }
+    statusEl.innerHTML = `<span class="pulse ${statusClass}"></span><span>${esc(statusText)}</span>`;
+
+    let notice = '';
+    if (!key) {
+      notice = `<div class="notice">
+        <span>Live bus &amp; train times come from Île-de-France Mobilités’ PRIM API. Add a free API key to go live.</span>
+        <span class="notice-actions">
+          <a class="link" href="https://prim.iledefrance-mobilites.fr/fr/apis/idfm-ivtr-requete_unitaire" target="_blank" rel="noopener">Get a key ↗</a>
+          <button type="button" class="link-btn" data-action="settings">Add key</button>
+        </span>
+      </div>`;
+    } else if (st.errorCode === 'AUTH') {
+      notice = `<div class="notice error">
+        <span>PRIM rejected the API key. Check it in settings.</span>
+        <button type="button" class="link-btn" data-action="settings">Open settings</button>
+      </div>`;
+    } else if (st.error && !st.ts) {
+      notice = `<div class="notice error">
+        <span>Couldn’t load live departures: ${esc(st.error)}.</span>
+        <button type="button" class="link-btn" data-action="retry">Try again</button>
+      </div>`;
+    } else if (st.error && st.ts) {
+      notice = `<div class="notice warn">
+        <span>Live update failed (${esc(st.error)}) — showing last data.</span>
+        <button type="button" class="link-btn" data-action="retry">Try again</button>
+      </div>`;
+    }
+    noticeEl.innerHTML = notice;
+
+    const now = Date.now();
+    $('#stops').innerHTML = STATIONS.map((station) => `
+      <article class="card stop">
+        <div class="stop-head">
+          <h3>${esc(station.name)}</h3>
+          <div class="stop-lines">
+            ${station.routes.map((r) => `<span class="mode-badge" title="${r.mode === 'train' ? 'Train' : 'Bus'}">${r.mode === 'train' ? TRAIN_SVG : BUS_SVG}</span>${lineBadge(r, false)}`).join('')}
+          </div>
+        </div>
+        <div class="stop-rows">
+          ${station.routes.map((r) => `
+            <div class="dep-row">
+              ${lineBadge(r, true)}
+              <div class="dep-dest" title="To ${esc(r.to)}">To ${esc(r.to)}</div>
+              <div class="dep-times">${renderTimes(r, now, key)}</div>
+            </div>`).join('')}
+        </div>
+      </article>`).join('');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Data fetching
+  // ---------------------------------------------------------------------------
+  async function refreshWeather(force) {
+    if (!force && state.weather.ts && Date.now() - state.weather.ts < TTL.weather) return;
+    try {
+      const res = await fetch(WEATHER_URL);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      state.weather = { data, ts: Date.now(), error: null };
+      store.set('hp.weatherCache', { data, ts: state.weather.ts });
+    } catch (e) {
+      state.weather.error = e.message || 'Network error';
+    }
+    renderWeather();
+  }
+
+  async function refreshBtc(force) {
+    if (!force && state.btc.ts && Date.now() - state.btc.ts < TTL.btc) return;
+    try {
+      const res = await fetch(BTC_URL);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || !data.bitcoin) throw new Error('Bad response');
+      state.btc = { data, ts: Date.now(), error: null };
+      store.set('hp.btcCache', { data, ts: state.btc.ts });
+    } catch (e) {
+      state.btc.error = e.message || 'Network error';
+    }
+    renderBtc();
+  }
+
+  async function refreshFx(force) {
+    if (!force && state.fx.ts && Date.now() - state.fx.ts < TTL.fx) return;
+    try {
+      const res = await fetch(FX_URL);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || !data.rates || !data.rates.BRL) throw new Error('Bad response');
+      state.fx = { data, ts: Date.now(), error: null };
+      store.set('hp.fxCache', { data, ts: state.fx.ts });
+    } catch (e) {
+      state.fx.error = e.message || 'Network error';
+    }
+    renderFx();
+  }
+
+  async function refreshTransit(force) {
+    const key = getKey();
+    const st = state.transit;
+    if (!key) { renderTransit(); return; }
+    if (st.loading) return;
+    if (!force && st.ts && Date.now() - st.ts < TTL.transit) { renderTransit(); return; }
+
+    st.loading = true;
+    st.error = null;
+    st.errorCode = null;
+    renderTransit();
+
+    const results = await Promise.allSettled(REFS.map(async (ref) => [ref, await fetchStop(ref, key)]));
+
+    const oldVisits = st.visits || {};
+    const newVisits = { ...oldVisits };
+    let ok = 0;
+    let authErr = false;
+    let firstErr = null;
+    for (let i = 0; i < REFS.length; i++) {
+      const res = results[i];
+      if (res.status === 'fulfilled') {
+        newVisits[res.value[0]] = res.value[1];
+        ok++;
+      } else {
+        if (res.reason && res.reason.code === 'AUTH') authErr = true;
+        if (!firstErr) firstErr = res.reason;
+      }
+    }
+    st.loading = false;
+    if (ok > 0) {
+      st.visits = newVisits;
+      st.ts = Date.now();
+      store.set('hp.transitCache', { visits: newVisits, ts: st.ts });
+    }
+    if (authErr) {
+      st.errorCode = 'AUTH';
+      st.error = 'Invalid PRIM API key';
+    } else if (firstErr) {
+      st.error = firstErr.message || 'Network error';
+    } else {
+      st.error = null;
+      st.errorCode = null;
+    }
+    renderTransit();
+  }
+
+  async function refreshAll(force) {
+    await Promise.allSettled([
+      refreshWeather(force),
+      refreshBtc(force),
+      refreshFx(force),
+      refreshTransit(force),
+    ]);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Settings
+  // ---------------------------------------------------------------------------
+  const dialog = $('#settingsDialog');
+  const keyInput = $('#primKey');
+
+  function openSettings() {
+    keyInput.value = getKey();
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    setTimeout(() => keyInput.focus(), 30);
+  }
+
+  function closeSettings() {
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  }
+
+  function clearTransitState() {
+    state.transit = { visits: null, ts: 0, error: null, errorCode: null, loading: false };
+    store.remove('hp.transitCache');
+    renderTransit();
+  }
+
+  $('#settingsBtn').addEventListener('click', openSettings);
+  $('#settingsClose').addEventListener('click', closeSettings);
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) closeSettings(); });
+
+  $('#settingsForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const value = keyInput.value.trim();
+    closeSettings();
+    if (value) {
+      store.set('hp.primKey', value);
+      refreshTransit(true);
+    } else {
+      store.remove('hp.primKey');
+      clearTransitState();
+    }
+  });
+
+  $('#clearKeyBtn').addEventListener('click', () => {
+    keyInput.value = '';
+    store.remove('hp.primKey');
+    closeSettings();
+    clearTransitState();
+  });
+
+  $('#transitNotice').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    if (btn.dataset.action === 'settings') openSettings();
+    if (btn.dataset.action === 'retry') refreshTransit(true);
+  });
+
+  $('#refreshBtn').addEventListener('click', async () => {
+    const btn = $('#refreshBtn');
+    if (btn.classList.contains('spinning')) return;
+    btn.classList.add('spinning');
+    await refreshAll(true);
+    renderClock();
+    renderTransit();
+    btn.classList.remove('spinning');
+  });
+
+  // ---------------------------------------------------------------------------
+  // Boot
+  // ---------------------------------------------------------------------------
+  function loadCaches() {
+    const w = store.get('hp.weatherCache');
+    if (w && w.data) state.weather = { data: w.data, ts: w.ts || 0, error: null };
+    const b = store.get('hp.btcCache');
+    if (b && b.data) state.btc = { data: b.data, ts: b.ts || 0, error: null };
+    const f = store.get('hp.fxCache');
+    if (f && f.data) state.fx = { data: f.data, ts: f.ts || 0, error: null };
+    const t = store.get('hp.transitCache');
+    if (t && t.visits) state.transit.visits = t.visits, state.transit.ts = t.ts || 0;
+  }
+
+  function renderAll() {
+    renderClock();
+    renderWeather();
+    renderBtc();
+    renderFx();
+    renderTransit();
+  }
+
+  function renderLive() {
+    renderClock();
+    renderTransit();
+  }
+
+  loadCaches();
+  renderAll();
+  refreshAll(false);
+
+  setInterval(renderLive, 15e3);
+  setInterval(() => refreshAll(false), 60e3);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      renderLive();
+      refreshAll(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>
