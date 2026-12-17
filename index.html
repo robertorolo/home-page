@@ -3,45 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23282828'/%3E%3Cpath d='M6 16 16 7l10 9' fill='none' stroke='%237daea3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9.5 14.5V25h13v-10.5' fill='none' stroke='%23d4be98' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324262a'/%3E%3Cpath d='M6 16 16 7l10 9' fill='none' stroke='%238ab4f8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9.5 14.5V25h13v-10.5' fill='none' stroke='%23e8e9ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Nemours · Home</title>
+<script>
+  (() => {
+    const ua = navigator.userAgent || '';
+    if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) {
+      document.documentElement.setAttribute('data-omarchy', '1');
+    }
+  })();
+</script>
 <style>
   :root {
-    /* Omarchy theme: gruvbox (dark) */
-    --bg: #282828;
-    --bg-dark: #1e1e1e;
-    --bg-darker: #161616;
-    --bg-lighter: #3c3836;
-    --border: #3c3836;
-    --border-soft: #32302f;
-    --fg: #d4be98;
-    --fg-2: #bdae93;
-    --fg-3: #928374;
-    --fg-4: #7c6f64;
-    --muted: #665c54;
-    --accent: #7daea3;
-    --accent-soft: rgba(125, 174, 163, .12);
-    --red: #ea6962;
-    --yellow: #d8a657;
-    --orange: #e1875c;
-    --green: #a9b665;
-    --cyan: #89b482;
-    --blue: #7daea3;
-    --magenta: #d3869b;
+    /* Generic dark fallback (Omarchy overrides these via theme.css). */
+    --bg: #1c1d20;
+    --bg-dark: #24262a;
+    --bg-darker: #17181b;
+    --bg-lighter: #2e3137;
+    --border: #3a3d44;
+    --fg: #e8e9ec;
+    --fg-2: #c4c6cc;
+    --muted: #555860;
+    --accent: #8ab4f8;
+    --accent-contrast: #111318;
+    --red: #f28b82;
+    --yellow: #fdd663;
+    --orange: #fcad70;
+    --green: #81c995;
+    --cyan: #78d9ec;
+    --blue: #8ab4f8;
+    --magenta: #d7aefb;
+    --theme-label: "System · dark";
+    --shadow-alpha: .24;
+    --dialog-shadow-alpha: .55;
+    --backdrop-alpha: .60;
+
+    /* Derived tokens, recalculated from whichever palette is active. */
+    --fg-3: color-mix(in srgb, var(--fg) 68%, transparent);
+    --fg-4: color-mix(in srgb, var(--fg) 52%, transparent);
+    --border-soft: color-mix(in srgb, var(--border) 55%, var(--bg));
+    --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+
     --radius: 16px;
-    --shadow: 0 12px 32px rgba(0, 0, 0, .22);
+    --shadow: 0 12px 32px rgb(0 0 0 / var(--shadow-alpha));
     --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, "JetBrainsMono Nerd Font", "Fira Code", "SFMono-Regular", Consolas, monospace;
   }
+  @media (prefers-color-scheme: light) {
+    :root {
+      /* Generic light fallback for non-Omarchy systems. */
+      --bg: #f5f6f8;
+      --bg-dark: #ffffff;
+      --bg-darker: #eceef2;
+      --bg-lighter: #e2e5ea;
+      --border: #d4d8df;
+      --fg: #1f2328;
+      --fg-2: #4a515a;
+      --muted: #9aa1ab;
+      --accent: #1a63d8;
+      --accent-contrast: #ffffff;
+      --red: #c5221f;
+      --yellow: #9a6a00;
+      --orange: #b35c00;
+      --green: #1a7f37;
+      --cyan: #0f6f7a;
+      --blue: #1a63d8;
+      --magenta: #9a3f9e;
+      --theme-label: "System · light";
+      --shadow-alpha: .10;
+      --dialog-shadow-alpha: .20;
+      --backdrop-alpha: .40;
+    }
+  }
 
   * { box-sizing: border-box; }
-  html { color-scheme: dark; }
+  html { color-scheme: light dark; }
   body {
     margin: 0;
     min-height: 100vh;
     background:
-      radial-gradient(1100px 480px at 50% -220px, rgba(125, 174, 163, .11), transparent 65%),
+      radial-gradient(1100px 480px at 50% -220px, color-mix(in srgb, var(--accent) 11%, transparent), transparent 65%),
       var(--bg);
     color: var(--fg);
     font-family: var(--font);
@@ -115,7 +157,7 @@
   .card {
     min-width: 0;
     padding: 18px 20px;
-    background: linear-gradient(180deg, rgba(60, 56, 54, .28), rgba(30, 30, 30, 0) 70%), var(--bg-dark);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-lighter) 28%, transparent), transparent 70%), var(--bg-dark);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -281,8 +323,8 @@
     font-variant-numeric: tabular-nums;
   }
   .delta span { font-weight: 500; opacity: .8; }
-  .delta.up { color: var(--green); background: rgba(169, 182, 101, .13); }
-  .delta.down { color: var(--red); background: rgba(234, 105, 98, .13); }
+  .delta.up { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+  .delta.down { color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent); }
 
   /* ---------- Departures ---------- */
   .section-head {
@@ -312,8 +354,8 @@
     background: var(--muted);
     flex: none;
   }
-  .pulse.on { background: var(--green); box-shadow: 0 0 0 3px rgba(169, 182, 101, .18); }
-  .pulse.err { background: var(--red); box-shadow: 0 0 0 3px rgba(234, 105, 98, .18); }
+  .pulse.on { background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent); }
+  .pulse.err { background: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 20%, transparent); }
 
   .notice {
     display: flex;
@@ -324,18 +366,18 @@
     margin-bottom: 14px;
     padding: 10px 14px;
     border-radius: 12px;
-    border: 1px solid rgba(125, 174, 163, .35);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
     background: var(--accent-soft);
     color: var(--fg-2);
     font-size: .85rem;
   }
   .notice.error {
-    border-color: rgba(234, 105, 98, .35);
-    background: rgba(234, 105, 98, .1);
+    border-color: color-mix(in srgb, var(--red) 35%, transparent);
+    background: color-mix(in srgb, var(--red) 10%, transparent);
   }
   .notice.warn {
-    border-color: rgba(216, 166, 87, .35);
-    background: rgba(216, 166, 87, .1);
+    border-color: color-mix(in srgb, var(--yellow) 35%, transparent);
+    background: color-mix(in srgb, var(--yellow) 10%, transparent);
   }
   .notice-actions { display: inline-flex; align-items: center; gap: 14px; flex: none; }
   .link { font-weight: 600; text-decoration: none; }
@@ -459,6 +501,7 @@
   }
   footer a { color: var(--fg-4); text-decoration: none; }
   footer a:hover { color: var(--fg-2); }
+  .theme-label::before { content: var(--theme-label, "System"); }
 
   /* ---------- Settings dialog ---------- */
   dialog {
@@ -468,9 +511,9 @@
     background: var(--bg-dark);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+    box-shadow: 0 24px 70px rgb(0 0 0 / var(--dialog-shadow-alpha));
   }
-  dialog::backdrop { background: rgba(0, 0, 0, .62); backdrop-filter: blur(2px); }
+  dialog::backdrop { background: rgb(0 0 0 / var(--backdrop-alpha)); backdrop-filter: blur(2px); }
   .dialog-body { padding: 20px 22px 22px; }
   .dialog-head {
     display: flex;
@@ -522,15 +565,22 @@
     cursor: pointer;
     transition: background .15s, border-color .15s;
   }
-  .btn:hover { border-color: var(--muted); background: #45413e; }
+  .btn:hover { border-color: var(--muted); background: color-mix(in srgb, var(--bg-lighter) 85%, var(--fg)); }
   .btn.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #1b2422;
+    color: var(--accent-contrast);
   }
-  .btn.primary:hover { background: #90bdb2; border-color: #90bdb2; }
+  .btn.primary:hover {
+    background: color-mix(in srgb, var(--accent) 85%, var(--fg));
+    border-color: color-mix(in srgb, var(--accent) 85%, var(--fg));
+  }
   .btn.ghost { margin-right: auto; background: transparent; color: var(--fg-3); }
-  .btn.ghost:hover { color: var(--red); border-color: rgba(234, 105, 98, .5); background: rgba(234, 105, 98, .08); }
+  .btn.ghost:hover {
+    color: var(--red);
+    border-color: color-mix(in srgb, var(--red) 50%, transparent);
+    background: color-mix(in srgb, var(--red) 8%, transparent);
+  }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 960px) {
@@ -554,6 +604,7 @@
     * { animation: none !important; transition: none !important; }
   }
 </style>
+<link id="themeCss" rel="stylesheet" href="theme.css" onload="window.__themeCssOk=true" onerror="window.__themeCssMissing=true">
 </head>
 <body>
 <div class="page">
@@ -598,7 +649,7 @@
 
   <footer>
     <span>Sources: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> · <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter (ECB)</a> · <a href="https://prim.iledefrance-mobilites.fr/" target="_blank" rel="noopener">PRIM Île-de-France Mobilités</a></span>
-    <span>Theme: Omarchy · gruvbox</span>
+    <span>Theme: <span class="theme-label"></span></span>
   </footer>
 </div>
 
@@ -744,6 +795,38 @@
     fx: { data: null, ts: 0, error: null },
     transit: { visits: null, ts: 0, error: null, errorCode: null, loading: false },
   };
+
+  // ---------------------------------------------------------------------------
+  // Theme (Omarchy theme.css, or generic light/dark fallback)
+  // ---------------------------------------------------------------------------
+  const themeLink = $('#themeCss');
+  const themeBaseHref = themeLink ? (themeLink.getAttribute('href') || 'theme.css').split('?')[0] : '';
+  const isLinuxThemed = document.documentElement.hasAttribute('data-omarchy');
+  let lastThemeRefresh = 0;
+
+  function updateFavicon() {
+    const link = $('#favicon');
+    if (!link) return;
+    const cs = getComputedStyle(document.documentElement);
+    const v = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
+    const bg = v('--bg-dark', '#24262a');
+    const accent = v('--accent', '#8ab4f8');
+    const fg = v('--fg', '#e8e9ec');
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+      + `<rect width="32" height="32" rx="7" fill="${bg}"/>`
+      + `<path d="M6 16 16 7l10 9" fill="none" stroke="${accent}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<path d="M9.5 14.5V25h13v-10.5" fill="none" stroke="${fg}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+      + '</svg>';
+    link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  function refreshThemeCss() {
+    if (!isLinuxThemed || !themeLink || window.__themeCssMissing || !window.__themeCssOk) return;
+    lastThemeRefresh = Date.now();
+    themeLink.href = `${themeBaseHref}?v=${lastThemeRefresh}`;
+  }
+
+  if (themeLink) themeLink.addEventListener('load', updateFavicon);
 
   // ---------------------------------------------------------------------------
   // Icons
@@ -1278,14 +1361,20 @@
 
   loadCaches();
   renderAll();
+  updateFavicon();
   refreshAll(false);
 
   setInterval(renderLive, 15e3);
   setInterval(() => refreshAll(false), 60e3);
+  setInterval(refreshThemeCss, 30e3);
+  window.addEventListener('focus', () => {
+    if (Date.now() - lastThemeRefresh > 5e3) refreshThemeCss();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       renderLive();
       refreshAll(false);
+      if (Date.now() - lastThemeRefresh > 5e3) refreshThemeCss();
     }
   });
 })();
